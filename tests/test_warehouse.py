@@ -34,7 +34,7 @@ def test_touching_groups_almost_always_pay_after_the_toll():
 
 
 def test_aggregate_keeps_every_clean_trip_once():
-    q = data.query("SELECT 1")  # warehouse opens
+    data.query("SELECT 1")  # warehouse opens
     checks = __import__("pandas").read_csv(config.TABLES / "quality_checks.csv")
     assert data.row_counts()["clean_trips"] == int(checks.rows_kept.sum())
 

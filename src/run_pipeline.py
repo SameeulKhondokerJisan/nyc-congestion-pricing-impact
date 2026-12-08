@@ -85,7 +85,6 @@ def main(skip_build: bool = False, analysis_only: bool = False) -> dict:
     hour_weekday = data.query("07_hour_weekday.sql")
     zone_period = data.query("08_zone_period.sql")
     unit = data.query("09_unit_economics.sql")
-    zones = data.table("zones")
 
     # ---- difference-in-differences per service (year-over-year design; see src/did.py)
     est, events, weekly = {}, {}, {}

@@ -22,9 +22,6 @@ def render(results: dict) -> None:
     ft, yt = f["trips"]["pooled"], y["trips"]["pooled"]
     m, sp, ysp = f["money"], f["speed"], y["speed"]
     b = results["business"]
-    ue = {(r["season"], r["service"], r["touches_zone"], r["period"]): r for r in results["unit_economics"]}
-    s1 = config.TOLL_SEASON
-    before, after = ue[(s1, "Uber/Lyft", True, "Before")], ue[(s1, "Uber/Lyft", True, "After")]
     fee = {(r["service"], r["trip_group"]): r["share_with_cbd_fee"] for r in results["cbd_fee_share_after"]}
     spp = results["speed_by_toll_period"]
     n_trips = b["clean_trips"]
