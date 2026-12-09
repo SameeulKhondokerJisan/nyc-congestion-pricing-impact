@@ -1,5 +1,7 @@
 # Congestion Pricing and New York Taxi and Ride-Hail Trips
 
+[![CI](https://github.com/SameeulKhondokerJisan/nyc-congestion-pricing-impact/actions/workflows/ci.yml/badge.svg)](https://github.com/SameeulKhondokerJisan/nyc-congestion-pricing-impact/actions/workflows/ci.yml)
+
 **How did Manhattan's congestion toll change trips, speeds, fares and driver pay inside and outside the zone?**
 New York started charging vehicles entering Manhattan south of 60th Street (the Congestion Relief Zone) on
 5 January 2025; Uber/Lyft riders pay $1.50 and yellow taxi riders $0.75 per trip to, from, within or through the
@@ -79,6 +81,8 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 make all        # download 6.6 GB of Parquet, build the warehouse, run the analysis, notebook and tests
 ```
+
+The unit tests run without the data download (`make test`, a few seconds). GitHub Actions runs them, with `ruff check .`, on every push and pull request.
 
 ## Project structure
 
